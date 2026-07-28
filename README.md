@@ -303,6 +303,7 @@ select * from Branch_Reports
 - Task 16: CTAS: Create a Table of Active Members
 --Use the CREATE TABLE AS (CTAS) statement to 
 --create a new table active_members containing members who have issued at least one book in the last 2 months.
+```sql
 
 select * from books
 select * from issued_status
@@ -316,10 +317,11 @@ select distinct issued_member_id from issued_status
 where issued_date >= current_date - interval '27 months')
 
 select * from active_member_id
-
+```
 - Task 17: Find Employees with the Most Book Issues Processed
 --Write a query to find the top 3 employees who have processed the most book issues. 
 --Display the employee name, number of books processed, and their branch.
+```sql
 
 select * from employees
 select * from issued_status
@@ -344,15 +346,17 @@ JOIN
 branch as b
 ON e.branch_id = b.branch_id
 GROUP BY 1, 2 order by no_book_issued desc limit 3 */
-
+```
 - Task 18: Identify Members Issuing High-Risk Books
 --Write a query to identify members who have issued books more than twice with the status "damaged" in the books table. 
 --Display the member name, book title, and the number of times they've issued damaged books. In our dataset , there are not any
---damaged book , so we are not going to solve this ... 
+--damaged book , so we are not going to solve this ...
+ ```sql
+ 
 select * from issued_status
 select * from return_status
 select * from books
-
+```
 - Task 19: Stored Procedure Objective: 
 --Create a stored procedure to manage the status of books in a library system. 
 --Description: Write a stored procedure that updates the status of a book in the library based on its issuance. 
@@ -362,6 +366,8 @@ select * from books
 --If the book is available, it should be issued, and the status in the books table should be updated to 'no'. 
 --If the book is not available (status = 'no'), the procedure should return an error message 
 --indicating that the book is currently not available.
+```sql
+
 select * from books
 select * from issued_status
 
@@ -412,7 +418,10 @@ $$
 
 CALL update_status('IS155', 'C108', '978-0-553-29698-2', 'E104');
 
---delete from issued_status where issued_id = 'IS155'
+```
+- delete from issued_status where issued_id = 'IS155'
+```sql
 
 select * from issued_status where issued_book_isbn = '978-0-553-29698-2'
 select * from books where isbn = '978-0-553-29698-2'
+```
